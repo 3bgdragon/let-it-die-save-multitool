@@ -1,6 +1,10 @@
 # LET IT DIE Save Multitool
 
-Steam build 27024553 release. See the [build 27024553 validation notes](BUILD-27024553-VALIDATION.md) for the installation path. [Windows ZIP](https://github.com/3bgdragon/let-it-die-save-multitool/releases/tag/v5.9.5)
+[Save Multitool 5.9.6 Windows ZIP](https://github.com/3bgdragon/let-it-die-save-multitool/releases/download/v5.9.6/let-it-die-save-multitool-v5.9.6-windows.zip)
+
+Steam build 27277371. [Compatibility checks and restore instructions](BUILD-27277371-VALIDATION.md). Disable all +50 bag upgrades before restoring a fighter DB backup taken before those upgrades.
+
+> Previous build 27024553. [Validation notes](BUILD-27024553-VALIDATION.md).
 
 > Candidate v5.9.4-rc.1: LET IT DIE 5.0.6.0 / Steam build 26639365 [validation and limits](BUILD-26639365-VALIDATION.md). Normal save/DB editing is retained. Old whole-DB fighter backups are refused when they would erase the new Deathroid schema/prices or unrelated settings. Live computed-stat and reload/transfer behavior remain unverified.
 

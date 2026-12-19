@@ -1,6 +1,10 @@
 # LET IT DIE 세이브 멀티툴
 
-Steam 빌드 27024553 대응 릴리스입니다. 파일 검증과 적용 방법은 [빌드 27024553 문서](BUILD-27024553-VALIDATION.md)를 확인하세요. [Windows ZIP](https://github.com/3bgdragon/let-it-die-save-multitool/releases/tag/v5.9.5)
+[세이브툴 5.9.6 Windows ZIP 다운로드](https://github.com/3bgdragon/let-it-die-save-multitool/releases/download/v5.9.6/let-it-die-save-multitool-v5.9.6-windows.zip)
+
+Steam 빌드 27277371의 [검증 결과와 복원 방법](BUILD-27277371-VALIDATION.md)을 확인하세요. 가방 확장 전에 만든 파이터 DB 백업을 복원하려면 먼저 각 클래스의 가방 +50칸 확장을 모두 해제하세요.
+
+> 이전 빌드 27024553의 [검증 내역](BUILD-27024553-VALIDATION.md).
 
 > 대응 후보 v5.9.4-rc.1: LET IT DIE 5.0.6.0 / Steam 빌드 26639365 [검증 내역](BUILD-26639365-VALIDATION.md). 기존 파이터 최대 강화·가방 등 편집 기능은 유지합니다. 구버전 파이터 DB 전체 복원으로 새 데스로이드 필드·가격 또는 다른 설정이 지워지는 경우는 쓰기 전에 차단합니다. 실게임 능력치·재접속·세이브 전송은 별도 확인이 필요합니다.
 

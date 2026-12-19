@@ -9,6 +9,20 @@ test('whole DB comparison supports the Node 22.5 statement API without iterate',
  const context=vm.createContext({require:name=>name==='node:sqlite'?{DatabaseSync:EarlyDatabase}:localRequire(name),module:{exports:{}}});vm.runInContext(fs.readFileSync(script,'utf8'),context);assert.equal(context.module.exports.assertCompatible(current,backup),true);
 });
 test('whole fighter DB restore permits only fighter data differences and ignores physical row order',t=>{const {current,backup}=setup(t);update(current,"UPDATE master_body_detail SET value=50; INSERT INTO master_bodylvl_status_value VALUES(50);");assert.equal(safety.assertCompatible(current,backup),true);});
+test('disabling all bag upgrades permits fighter restore only for the exact empty marker', t => {
+ const {current,backup}=setup(t);
+ const marker='_lid_multitool_bag_expansion_v1';
+ update(current,`CREATE TABLE ${marker}(type TEXT PRIMARY KEY,original TEXT NOT NULL)`);
+ assert.equal(safety.assertCompatible(current,backup),true);
+ assert.equal(safety.assertCompatible(backup,current),true);
+ update(current,`INSERT INTO ${marker} VALUES('BAL','{}')`);
+ assert.throws(()=>safety.assertCompatible(current,backup),/schema differs/);
+ assert.throws(()=>safety.assertCompatible(backup,current),/schema differs/);
+ update(current,`DELETE FROM ${marker}; CREATE INDEX custom ON ${marker}(original)`);
+ assert.throws(()=>safety.assertCompatible(current,backup),/schema differs/);
+ update(current,`DROP INDEX custom; ALTER TABLE ${marker} ADD COLUMN extra INTEGER`);
+ assert.throws(()=>safety.assertCompatible(current,backup),/schema differs/);
+});
 test('new item schema, changed sale values and unrelated mods cannot be overwritten',t=>{
  const {current,backup}=setup(t),baseline=fs.readFileSync(current);
  update(backup,'ALTER TABLE master_item DROP COLUMN sell_spirit;');assert.throws(()=>safety.assertCompatible(current,backup),/schema differs/);assert.ok(fs.readFileSync(current).equals(baseline));

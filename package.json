@@ -1,7 +1,7 @@
 {
   "name": "let-it-die-save-multitool",
-  "version": "5.9.5",
-  "description": "LET IT DIE 5.0.1.0 offline save and local master database backup, material-free equipment research, edit and restore tool",
+  "version": "5.9.6",
+  "description": "LET IT DIE offline save and local master database backup, material-free equipment research, edit and restore tool",
   "license": "MIT",
   "private": false,
   "engines": {
